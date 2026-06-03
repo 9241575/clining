@@ -1,0 +1,763 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клининговая компания для отелей</title>
+
+  <style>
+    :root {
+      --dark: #0f172a;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --light: #f8fafc;
+      --text: #334155;
+      --muted: #64748b;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef7ff 45%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: var(--dark);
+    }
+
+    .section-subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 42px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.18), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.2), transparent 30%),
+        linear-gradient(135deg, #0f172a 0%, #13254a 55%, #064e5f 100%);
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -30% -10%;
+      height: 260px;
+      background: #f8fafc;
+      transform: rotate(-3deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      color: #dbeafe;
+      margin-bottom: 26px;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 1.02;
+      letter-spacing: -2px;
+      margin-bottom: 26px;
+    }
+
+    .hero p {
+      max-width: 780px;
+      font-size: 20px;
+      color: #dbeafe;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 18px 35px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 45px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.16);
+      transform: translateY(-4px);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-card,
+    .service-card,
+    .format-card,
+    .material-card,
+    .case-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: 0.35s ease;
+    }
+
+    .kpi-card:hover,
+    .service-card:hover,
+    .format-card:hover,
+    .material-card:hover,
+    .case-card:hover,
+    .contact-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    .kpi-number {
+      display: block;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+      background: #fff;
+      border-radius: 32px;
+      padding: 44px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .accent-box {
+      padding: 30px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border-left: 6px solid var(--blue);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #dbeafe, #cffafe);
+      color: var(--blue);
+      font-size: 24px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .dark-section {
+      background: linear-gradient(135deg, #0f172a, #12314f);
+      color: #fff;
+    }
+
+    .dark-section .section-title {
+      color: #fff;
+    }
+
+    .dark-section .section-subtitle {
+      color: #cbd5e1;
+    }
+
+    .format-card {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+      color: #e2e8f0;
+      backdrop-filter: blur(14px);
+    }
+
+    .format-card .card-title {
+      color: #fff;
+    }
+
+    .tags-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tag {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+      transition: 0.3s ease;
+    }
+
+    .tag:hover {
+      background: var(--blue);
+      color: #fff;
+      transform: translateY(-4px);
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 18px;
+    }
+
+    .step {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 20px;
+      align-items: start;
+      background: #fff;
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .step::before {
+      content: counter(step);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .clients-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .logo-placeholder {
+      height: 86px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .case-card {
+      border-left: 6px solid var(--green);
+    }
+
+    .contacts {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 26px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      font: inherit;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .cta {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(32px, 5vw, 58px);
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      font-size: 20px;
+      color: #eff6ff;
+    }
+
+    .cta .btn {
+      background: #fff;
+      color: var(--blue);
+    }
+
+    footer {
+      padding: 28px 0;
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cards-grid,
+      .clients-wrap,
+      .contacts,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 90px 0 120px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .kpi-grid,
+      .cards-grid,
+      .logos {
+        grid-template-columns: 1fr;
+      }
+
+      .about-box,
+      .kpi-card,
+      .service-card,
+      .format-card,
+      .material-card,
+      .case-card,
+      .contact-card {
+        padding: 22px;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="badge">B2B-клининг для гостиничного бизнеса</div>
+      <h1>
+        <span class="gradient-text">Профессиональный клининг</span><br />
+        для отелей и апарт-отелей
+      </h1>
+      <p>
+        Обеспечиваем безупречную чистоту номерного фонда и общественных зон.
+        Предоставляем обученный персонал, контролируем качество работ и помогаем
+        отелям поддерживать высокий уровень сервиса для гостей.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacts" class="btn btn-primary">Получить расчет стоимости</a>
+        <a href="#contacts" class="btn btn-secondary">Оставить заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Наши результаты <span class="gradient-text">в цифрах</span></h2>
+      <p class="section-subtitle">Показываем понятные KPI, которые важны для отелей и управляющих компаний.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><span class="kpi-number">500+</span>Номеров обслуживаем ежедневно</div>
+        <div class="kpi-card"><span class="kpi-number">100+</span>Сотрудников в штате компании</div>
+        <div class="kpi-card"><span class="kpi-number">20+</span>Отелей и апарт-отелей на обслуживании</div>
+        <div class="kpi-card"><span class="kpi-number">98%</span>Соответствие стандартам качества</div>
+        <div class="kpi-card"><span class="kpi-number">24/7</span>Поддержка клиентов и решение вопросов</div>
+        <div class="kpi-card"><span class="kpi-number">95%</span>Клиентов продолжают сотрудничество</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <h2 class="section-title">О компании</h2>
+          <p>
+            Мы специализируемся на клининговом обслуживании гостиниц, апарт-отелей
+            и объектов размещения. Берем на себя организацию клининговых процессов,
+            подбор персонала, контроль качества и обеспечение объекта необходимыми ресурсами.
+          </p>
+          <br />
+          <p>
+            Работаем как с небольшими гостиницами, так и с крупными сетевыми объектами.
+          </p>
+        </div>
+        <div class="accent-box">
+          <h3 class="card-title">Ключевой фокус</h3>
+          <p>
+            Не просто уборка, а управляемый сервис с персоналом, стандартами,
+            отчетностью и контролем качества.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">Наши <span class="gradient-text">услуги</span></h2>
+      <p class="section-subtitle">Комплексные решения для номерного фонда, общественных зон и операционных задач отеля.</p>
+
+      <div class="cards-grid">
+        <div class="service-card">
+          <div class="icon">🛏</div>
+          <h3 class="card-title">Уборка номерного фонда</h3>
+          <p>Ежедневная, выездная, промежуточная и генеральная уборка гостиничных номеров.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🏨</div>
+          <h3 class="card-title">Уборка общественных зон</h3>
+          <p>Холлы, коридоры, лифтовые зоны, рестораны, конференц-залы и другие зоны.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">👥</div>
+          <h3 class="card-title">Аутсорсинг персонала</h3>
+          <p>Горничные, уборщики, супервайзеры и линейный персонал для объекта заказчика.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">✨</div>
+          <h3 class="card-title">Генеральная уборка</h3>
+          <p>Комплексная уборка помещений с глубокой очисткой поверхностей и сложных зон.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🧱</div>
+          <h3 class="card-title">Послестроительная уборка</h3>
+          <p>Подготовка объектов после ремонта и строительства к вводу в эксплуатацию.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">✅</div>
+          <h3 class="card-title">Контроль качества</h3>
+          <p>Внутренние аудиты, регулярные проверки и оперативное устранение замечаний.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-section">
+    <div class="container">
+      <h2 class="section-title">Форматы сотрудничества</h2>
+      <p class="section-subtitle">Подбираем удобную модель работы под задачи каждого объекта.</p>
+
+      <div class="cards-grid">
+        <div class="format-card">
+          <h3 class="card-title">Почасовая оплата</h3>
+          <p>Персонал по фиксированной почасовой ставке. Подходит для переменной загрузки и сезонности.</p>
+        </div>
+
+        <div class="format-card">
+          <h3 class="card-title">Оплата за номер</h3>
+          <p>Фиксированная стоимость уборки каждого номера. Прозрачный формат для гостиниц.</p>
+        </div>
+
+        <div class="format-card">
+          <h3 class="card-title">Комплексное обслуживание</h3>
+          <p>Полная организация клининга: персонал, контроль, расходники и взаимодействие с администрацией.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Материалы и расходники</h2>
+      <p class="section-subtitle">Работаем по удобной для клиента модели обеспечения объекта.</p>
+
+      <div class="cards-grid">
+        <div class="material-card">
+          <h3 class="card-title">Наши материалы</h3>
+          <p>Используем собственную профессиональную химию, инвентарь и расходные материалы.</p>
+        </div>
+
+        <div class="material-card">
+          <h3 class="card-title">Материалы заказчика</h3>
+          <p>Работаем с химией и расходными материалами, предоставленными заказчиком.</p>
+        </div>
+
+        <div class="material-card">
+          <h3 class="card-title">Комбинированный вариант</h3>
+          <p>Формируем индивидуальную схему обеспечения объекта необходимыми ресурсами.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Наши преимущества</h2>
+      <p class="section-subtitle">Сетка преимуществ оформлена в виде тегов — удобно для быстрого считывания.</p>
+
+      <div class="tags-grid">
+        <span class="tag">Гостиничный сегмент</span>
+        <span class="tag">Быстрый вывод персонала</span>
+        <span class="tag">Обученные сотрудники</span>
+        <span class="tag">Супервайзеры</span>
+        <span class="tag">Контроль качества</span>
+        <span class="tag">Гибкие условия</span>
+        <span class="tag">Прозрачная отчетность</span>
+        <span class="tag">Масштабирование в сезон</span>
+        <span class="tag">Персональный менеджер</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-subtitle">Понятный процесс запуска объекта — от заявки до регулярного контроля качества.</p>
+
+      <div class="steps">
+        <div class="step"><div><h3>Получаем заявку</h3><p>Изучаем потребности объекта и текущие процессы.</p></div></div>
+        <div class="step"><div><h3>Проводим аудит</h3><p>Определяем объем работ, требования к персоналу и стандарты обслуживания.</p></div></div>
+        <div class="step"><div><h3>Подготавливаем предложение</h3><p>Формируем модель сотрудничества и рассчитываем стоимость услуг.</p></div></div>
+        <div class="step"><div><h3>Запускаем объект</h3><p>Подбираем персонал, организуем процессы и выводим команду на объект.</p></div></div>
+        <div class="step"><div><h3>Контролируем качество</h3><p>Проводим регулярные проверки и предоставляем отчетность.</p></div></div>
+        <div class="step"><div><h3>Развиваем сотрудничество</h3><p>Масштабируем команду и адаптируем сервис под потребности клиента.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clients">
+    <div class="container">
+      <h2 class="section-title">Наши клиенты</h2>
+      <p class="section-subtitle">
+        Нам доверяют управляющие компании, гостиницы, апарт-отели и объекты размещения по всей России.
+      </p>
+
+      <div class="clients-wrap">
+        <div class="logos">
+          <div class="logo-placeholder">Логотип</div>
+          <div class="logo-placeholder">Логотип</div>
+          <div class="logo-placeholder">Логотип</div>
+          <div class="logo-placeholder">Логотип</div>
+          <div class="logo-placeholder">Логотип</div>
+          <div class="logo-placeholder">Логотип</div>
+        </div>
+
+        <div class="case-card">
+          <h3 class="card-title">Пример кейса</h3>
+          <p>
+            Запуск клининговой команды для апарт-отеля: подбор персонала,
+            настройка графиков, внедрение чек-листов качества и регулярная отчетность.
+          </p>
+          <br />
+          <p><strong>Можно добавить:</strong> благодарственные письма, отзывы, фотографии объектов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <h2 class="section-title">Свяжитесь с нами</h2>
+      <p class="section-subtitle">Оставьте заявку — подготовим расчет стоимости обслуживания вашего объекта.</p>
+
+      <div class="contacts">
+        <div class="contact-card">
+          <h3 class="card-title">Контакты</h3>
+          <div class="contact-list">
+            <div class="contact-item">Телефон: +7 (___) ___-__-__</div>
+            <div class="contact-item">E-mail: info@cleaning.ru</div>
+            <div class="contact-item">WhatsApp: +7 (___) ___-__-__</div>
+            <div class="contact-item">Telegram: @cleaning_company</div>
+            <div class="contact-item">Адрес офиса: город, улица, офис</div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3 class="card-title">Форма обратной связи</h3>
+          <form>
+            <input type="text" placeholder="Имя" />
+            <input type="tel" placeholder="Телефон" />
+            <input type="text" placeholder="Компания" />
+            <input type="number" placeholder="Количество номеров" />
+            <textarea placeholder="Комментарий"></textarea>
+            <button class="btn btn-primary" type="submit">Получить расчет стоимости</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Получите коммерческое предложение</h2>
+      <p>
+        Оставьте заявку и получите расчет стоимости обслуживания вашего объекта
+        в течение одного рабочего дня.
+      </p>
+      <a href="#contacts" class="btn">Получить коммерческое предложение</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Клининговая компания. Профессиональный клининг для отелей и апарт-отелей.
+    </div>
+  </footer>
+
+</body>
+</html>
+```
